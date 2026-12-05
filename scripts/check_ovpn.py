@@ -36,10 +36,10 @@ CONFIG_DIR    = BASE / "public" / "configs"
 PUBLIC_FILE   = BASE / "public" / "ovpns.json"
 HISTORY_FILE  = BASE / "data" / "history.json"
 
-CONNECT_TIMEOUT = 55
+CONNECT_TIMEOUT = 70
 CURL_TIMEOUT    = 14
 TUN_IFACE       = "tun0"
-BATCH_SIZE      = 10
+BATCH_SIZE      = 15
 IPINFO_TOKEN    = os.environ.get("IPINFO_TOKEN", "").strip()
 
 EXIT_IP_SOURCES = [
@@ -208,9 +208,8 @@ def check_one(rec, target_ips):
         "--route-nopull",
         "--tls-version-min", "1.0",
         "--tls-cipher", "DEFAULT:@SECLEVEL=1",
-        "--connect-retry-max", "1",       # 失败只试一次，不无限翻倍重试
-        "--connect-timeout", "50",        # 让 OpenVPN 自己也等 50 秒
-        "--server-poll-timeout", "50",    # 多 remote 轮询时的等待时间
+        "--connect-timeout", "35",        # 让 OpenVPN 自己也等 50 秒
+        "--server-poll-timeout", "30",    # 多 remote 轮询时的等待时间
         "--daemon",
         "--log", str(log_path),
     ]
