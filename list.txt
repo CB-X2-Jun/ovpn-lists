@@ -12,3 +12,10 @@ vpngate_laud.opengw.netTCPport443.ovpn|JP
 vpngate_vpn846765047.opengw.net_tcp_1906.ovpn|KR
 vpngate_180.16.35.7_tcp_1896.ovpn|JP
 vpngate_210.123.105.233_tcp_1741.ovpn|KR
+au_tcp1785.ovpn|AU
+vpngate_124.213.66.51_udp_1269.ovpn|JP
+1.53.65.8TCP1206_VN.ovpn|VN
+vpngate_vpn890613352.opengw.net_tcp_995.ovpn|KR
+vpngate_vpn528768743.opengw.net_tcp_1205.ovpn|JP
+vpngate_2i6.opengw.net_tcp_443.ovpn|JP
+121.130.135.22_995_tcp.ovpn|KR
