@@ -188,8 +188,9 @@ function rateBar(s, t) {
 }
 
 function updateStats(list) {
-  const available = list.filter(i => (i.latency || 0) > 0).length;
-  const countries = new Set(list.filter(i => (i.latency || 0) > 0).map(i => i.country)).size;
+  // 最新的状态不是 fail 且有 latency 的，才算“可用”
+  const available = list.filter(i => i.last_result !== 'fail' && (i.latency || 0) > 0).length;
+  const countries = new Set(list.filter(i => i.last_result !== 'fail' && (i.latency || 0) > 0).map(i => i.country)).size;
   const last = Math.max(0, ...list.map(i => i.last_check || 0));
   document.getElementById('stats').textContent =
     `目前可用：${available} ｜ 可用国家数：${countries} ｜ 上次更新：${last ? ago(last) : '—'}`;
@@ -204,35 +205,65 @@ function getFiltered() {
 function render() {
   tbody.innerHTML = '';
   let list = getFiltered();
+  
   if (sortMethod === 'latency') {
-    list = list.slice().sort((a, b) => (a.latency || 1e9) - (b.latency || 1e9) || a.__index - b.__index);
+    list = list.slice().sort((a, b) => {
+      const aLat = a.last_result === 'fail' ? 999999 : (a.latency || 999999);
+      const bLat = b.last_result === 'fail' ? 999999 : (b.latency || 999999);
+      return aLat - bLat || a.__index - b.__index;
+    });
   } else if (sortMethod === 'success') {
-    list = list.slice().sort((a, b) =>
-      (b.success / b.total || 0) - (a.success / a.total || 0) || a.__index - b.__index);
+    list = list.slice().sort((a, b) => {
+      const aRate = a.total ? (a.success / a.total) : -1;
+      const bRate = b.total ? (b.success / b.total) : -1;
+      return bRate - aRate || a.__index - b.__index;
+    });
   } else {
-    list = list.slice().sort((a, b) => a.__index - b.__index);
+    // 默认排序：最新状态失败的排最后，其余按默认顺序
+    list = list.slice().sort((a, b) => {
+      const aFail = a.last_result === 'fail' ? 1 : 0;
+      const bFail = b.last_result === 'fail' ? 1 : 0;
+      if (aFail !== bFail) return aFail - bFail;
+      return a.__index - b.__index;
+    });
   }
+  
   updateStats(list);
 
   list.forEach(i => {
     const display = (i.file || '').replace(/\.ovpn$/i, '');
     const dlUrl = BASE_URL + 'configs/' + i.file;
-    const rate = (i.total || 0) < 3
-      ? `未测 / 新节点 (${i.success || 0}/${i.total || 0})`
-      : `${(i.success / i.total * 100).toFixed(1)}% (${i.success}/${i.total})`;
+    
+    // 成功率展示：去掉“新节点”标识，只显示 未检 或 具体百分比
+    let rateHtml = '';
+    if (!i.total) {
+      rateHtml = '未检';
+    } else {
+      const rate = `${(i.success / i.total * 100).toFixed(1)}% (${i.success}/${i.total})`;
+      rateHtml = `${rate}${rateBar(i.success, i.total)}`;
+    }
+
+    // 失败标红
+    let failBadge = '';
+    if (i.last_result === 'fail') {
+      failBadge = `<span style="color: var(--red); font-weight: bold; margin-right: 6px;">最近一次失败！</span>`;
+    }
+
     const asnText = i.asn ? `${i.asn}${i.as_name ? ' ' + i.as_name : ''}` : '—';
-    const latText = (i.latency || 0) > 0
-      ? `${i.latency} ms${latencyBar(i.latency)}`
-      : '—';
+    
+    // 如果最新一次是失败的，延迟显示为空（或者显示上次成功的也行，这里为了直观显示为空）
+    const latText = (i.last_result === 'fail' || !(i.latency > 0))
+      ? '—'
+      : `${i.latency} ms${latencyBar(i.latency)}`;
 
     tbody.insertAdjacentHTML('beforeend', `
 <tr>
-  <td class="file-cell">${display}</td>
+  <td class="file-cell">${failBadge}${display}</td>
   <td class="ip-cell">${i.exit_ip || '—'}</td>
   <td><span class="country"><span class="fi fi-${(i.country || '').toLowerCase()}"></span>${i.country_cn || i.country || '—'}</span></td>
   <td class="asn-cell">${asnText}</td>
   <td>${latText}</td>
-  <td>${rate}${rateBar(i.success || 0, i.total || 0)}</td>
+  <td>${rateHtml}</td>
   <td>${ago(i.last_check)}</td>
   <td><a class="dl-btn" href="configs/${i.file}" download>下载</a></td>
   <td><button data-copy="${dlUrl}">复制 URL</button></td>
