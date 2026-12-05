@@ -324,10 +324,13 @@ def main():
             continue
 
         rec["total"] = rec.get("total", 0) + 1
+        rec["last_check"] = now  # <--- 无论成功失败，都记录检测时间
+
         print(f"[*] {parsed['file']} ({parsed['country']}) ...")
         res = check_one(parsed, target_ips)
         if not res:
             print("    ✗ 失败")
+            rec["last_result"] = "fail"  # <--- 记录最新状态为失败
             continue
 
         exit_ip, latency = res
@@ -335,8 +338,8 @@ def main():
 
         rec["exit_ip"] = exit_ip
         rec["latency"] = latency
-        rec["last_check"] = now
         rec["success"] = rec.get("success", 0) + 1
+        rec["last_result"] = "success"  # <--- 记录最新状态为成功
 
         info = ipinfo_lookup(exit_ip)
         if info and info.get("country"):
