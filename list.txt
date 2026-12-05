@@ -19,3 +19,10 @@ vpngate_vpn890613352.opengw.net_tcp_995.ovpn|KR
 vpngate_vpn528768743.opengw.net_tcp_1205.ovpn|JP
 vpngate_2i6.opengw.net_tcp_443.ovpn|JP
 121.130.135.22_995_tcp.ovpn|KR
+vpngate_vpn244288896.opengw.net_udp_5949.ovpn|RU
+vpngate_60.109.2.15_udp_1354.ovpn|JP
+vpngate_vpn212709884.opengw.net_tcp_1496.ovpn|KR
+vpngate_mx187.149.99.126_992.ovpn|MX
+jp_vpngate_133.232.162.89_UDP_port1606.ovpn|JP
+vpngate_vpn567957702.opengw.net_tcp_1479.ovpn|TH
+vpngate_1.21.115.43_udp_2755.ovpn|JP
