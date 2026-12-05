@@ -26,3 +26,15 @@ vpngate_mx187.149.99.126_992.ovpn|MX
 jp_vpngate_133.232.162.89_UDP_port1606.ovpn|JP
 vpngate_vpn567957702.opengw.net_tcp_1479.ovpn|TH
 vpngate_1.21.115.43_udp_2755.ovpn|JP
+vpngate_70.79.233.9_tcp_995.ovpn|CA
+vpngate_vpn408833059.opengw.net_tcp_1989.ovpn|CA
+Freevpn_tcp_south_korea_415197.ovpn|KR
+vpngate_31.43.129.131_tcp_5555.ovpn|UA
+vpngate_vpn540215872.opengw.net_udp_1998.ovpn|JP
+vpngate_211.229.65.166_tcp_1928.ovpn|KR
+vpngate_42.118.208.6_udp_46124.ovpn|VN
+vpngate_vpn689284491.opengw.net_tcp_1936.ovpn|RU
+ru_94.245.149.27_UDP3797.ovpn|RU
+vpngate_151.234.202.218_udp_53326.ovpn|IR
+jp_vpngate_113.154.38.15_TCP_port1659.ovpn|JP
+vpngate_vpn778651854.opengw.net_tcp_1528.ovpn|RU
