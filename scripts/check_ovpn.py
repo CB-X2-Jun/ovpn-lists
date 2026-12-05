@@ -206,6 +206,8 @@ def check_one(rec, target_ips):
         "--config", str(config_path),
         "--dev", TUN_IFACE,
         "--route-nopull",
+        "--tls-version-min", "1.0",             # 兼容只支持 TLS 1.0 的老节点
+        "--tls-cipher", "DEFAULT:@SECLEVEL=1",  # 兼容 OpenSSL 3 的安全级别限制
         "--daemon",
         "--log", str(log_path),
     ]
