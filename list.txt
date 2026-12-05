@@ -46,3 +46,5 @@ vpngate_45.88.252.88_udp_1195.ovpn|RU
 vpngate_ua_udp_1132.ovpn|UA
 vpngate_vpn571765258.opengw.net_tcp_1194.ovpn|KG
 vpngate_vpn953971298.opengw.net_tcp_1970.ovpn|RU
+publicVPN47_TCP.ovpn|JP
+vpn748367065.opengw.net_TCP_1642.ovpn|JP
