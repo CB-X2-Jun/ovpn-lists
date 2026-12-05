@@ -6,3 +6,9 @@ vpngate_142.254.31.232_tcp_995.ovpn|US
 vpngate_210.94.76.46_tcp_1592.ovpn|KR
 vpngate_217.138.212.62_udp_1194.ovpn|JP
 vpngate_77.34.77.93_udp_1831.ovpn|RU
+vpn271963282.opengw.net_UDP19971.ovpn|RU
+vpngate_36.8.188.107_udp_1462.ovpn|JP
+vpngate_laud.opengw.netTCPport443.ovpn|JP
+vpngate_vpn846765047.opengw.net_tcp_1906.ovpn|KR
+vpngate_180.16.35.7_tcp_1896.ovpn|JP
+vpngate_210.123.105.233_tcp_1741.ovpn|KR
