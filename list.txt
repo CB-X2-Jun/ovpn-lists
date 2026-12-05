@@ -1,0 +1,8 @@
+# 格式：filename.ovpn|CC
+#   国家仅作 fallback，ipinfo 成功时以 ipinfo 为准
+vpngate_112.139.139.111_udp_1585.ovpn|JP
+vpngate_vpn366178699.opengw.net_tcp_1335.ovpn|KR
+vpngate_142.254.31.232_tcp_995.ovpn|US
+vpngate_210.94.76.46_tcp_1592.ovpn|KR
+vpngate_217.138.212.62_udp_1194.ovpn|JP
+vpngate_77.34.77.93_udp_1831.ovpn|RU
