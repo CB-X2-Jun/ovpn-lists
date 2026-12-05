@@ -38,3 +38,11 @@ ru_94.245.149.27_UDP3797.ovpn|RU
 vpngate_151.234.202.218_udp_53326.ovpn|IR
 jp_vpngate_113.154.38.15_TCP_port1659.ovpn|JP
 vpngate_vpn778651854.opengw.net_tcp_1528.ovpn|RU
+vpngate_181.91.85.30_udp_11539.ovpn|PY
+vpngate_vpn202976802.opengw.net_tcp_5555.ovpn|RU
+krUDP16371910.ovpn|KR
+usTCP16681251.ovpn|US
+vpngate_45.88.252.88_udp_1195.ovpn|RU
+vpngate_ua_udp_1132.ovpn|UA
+vpngate_vpn571765258.opengw.net_tcp_1194.ovpn|KG
+vpngate_vpn953971298.opengw.net_tcp_1970.ovpn|RU
