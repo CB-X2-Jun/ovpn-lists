@@ -206,10 +206,10 @@ def check_one(rec, target_ips):
         "--config", str(config_path),
         "--dev", TUN_IFACE,
         "--route-nopull",
-        "--tls-version-min", "1.0",
-        "--tls-cipher", "DEFAULT:@SECLEVEL=1",
-        "--connect-timeout", "35",        # 让 OpenVPN 自己也等 50 秒
-        "--server-poll-timeout", "30",    # 多 remote 轮询时的等待时间
+        "--tls-version-min", "1.0",             # 兼容老旧节点
+        "--tls-cipher", "DEFAULT:@SECLEVEL=0",  # 兼容老密码套件
+        "--server-poll-timeout", "14",          # 如果 14 秒没响应就主动重试，别傻等 60 秒
+        # "--connect-retry-max", "2",            最多重试 2 次，避免死节点无限重试
         "--daemon",
         "--log", str(log_path),
     ]
