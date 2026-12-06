@@ -48,3 +48,15 @@ vpngate_vpn571765258.opengw.net_tcp_1194.ovpn|KG
 vpngate_vpn953971298.opengw.net_tcp_1970.ovpn|RU
 publicVPN47_TCP.ovpn|JP
 vpn748367065.opengw.net_TCP_1642.ovpn|JP
+vpngate_vpn689660871.opengw.net_tcp_1385.ovpn|JP
+krTCP20040019.ovpn|KR
+vpngate_vpn501803801.opengw.net_tcp_1577.ovpn|RU
+aeTCP19088701.ovpn|AE
+vpngate_211.183.185.248_tcp_1625.ovpn|KR
+Freevpn_tcp_hong_kong_521789.ovpn|HK
+vpngate_vpn555036889.opengw.net_udp_51045.ovpn|AE
+vpngate_vpn767161620.opengw.net_udp_3624.ovpn|PE
+vpngate_vpn953698594.opengw.net_tcp_1404.ovpn|JP
+krTCP18812556.ovpn|KR
+Freevpn_tcp_austria_946610.ovpn|AT
+thTCP16197727.ovpn|TH
