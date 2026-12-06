@@ -97,3 +97,11 @@ vpngate_86.192.128.229_tcp_1273.ovpn|FR
 krTCP19441467.ovpn|KR
 nlTCP19017211.ovpn|NL
 Freevpn_tcp_south_korea_221069.ovpn|KR
+vpngate_217.150.72.0_udp_7095.ovpn|RU
+vpngate_vpn765982704.opengw.net_udp_45210.ovpn|TH
+vpngate_164.138.88.216_udp_1069.ovpn|RU
+vpngate_202.147.210.19_tcp_1274.ovpn|JP
+vpngate_58.95.55.52_tcp_1513.ovpn|JP
+vpngate_180.65.115.39_udp_1195.ovpn|KR
+vpngate_112.164.205.241_udp_1932.ovpn|KR
+vpngate_46.191.186.184_udp_7990.ovpn|RU
