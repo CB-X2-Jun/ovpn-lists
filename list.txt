@@ -60,3 +60,6 @@ vpngate_vpn953698594.opengw.net_tcp_1404.ovpn|JP
 krTCP18812556.ovpn|KR
 Freevpn_tcp_austria_946610.ovpn|AT
 thTCP16197727.ovpn|TH
+telexy-ph-11545.ovpn|PH
+vpnbook-us16-udp25000.ovpn|US
+telexy-ru-12290.ovpn|RU
