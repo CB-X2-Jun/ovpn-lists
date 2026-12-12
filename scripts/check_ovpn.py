@@ -36,10 +36,10 @@ CONFIG_DIR    = BASE / "public" / "configs"
 PUBLIC_FILE   = BASE / "public" / "ovpns.json"
 HISTORY_FILE  = BASE / "data" / "history.json"
 
-CONNECT_TIMEOUT = 70
+CONNECT_TIMEOUT = 60
 CURL_TIMEOUT    = 14
 TUN_IFACE       = "tun0"
-BATCH_SIZE      = 15
+BATCH_SIZE      = 35
 IPINFO_TOKEN    = os.environ.get("IPINFO_TOKEN", "").strip()
 
 EXIT_IP_SOURCES = [
